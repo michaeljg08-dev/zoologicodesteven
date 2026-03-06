@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Explorador de Animales</title>
+    <meta name="description"
+        content="Programa educativo interactivo para niños: explora, aprende y crea tu propia colección de animales.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- ============ PANTALLA DE INICIO ============ -->
+    <section id="screen-home" class="screen active">
+        <div class="home-bg-bubbles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <header class="home-header">
+            <div class="logo-area">
+                <span class="logo-icon" aria-hidden="true">🦁</span>
+                <h1>Explorador de<br>Animales</h1>
+            </div>
+            <p class="home-subtitle">¡Descubre, aprende y crea tu propia colección de animales!</p>
+        </header>
+        <nav class="home-actions">
+            <button class="action-btn action-explore" onclick="navigateTo('categories')">
+                <span class="action-emoji">🔍</span>
+                <span class="action-label">Explorar<br>Animales</span>
+            </button>
+            <button class="action-btn action-create" onclick="navigateTo('create')">
+                <span class="action-emoji">✨</span>
+                <span class="action-label">Crear<br>Animal</span>
+            </button>
+            <button class="action-btn action-mine" onclick="navigateTo('my-animals')">
+                <span class="action-emoji">⭐</span>
+                <span class="action-label">Mis<br>Animales</span>
+            </button>
+            <button class="action-btn action-games" onclick="navigateTo('games')">
+                <span class="action-emoji">🎮</span>
+                <span class="action-label">Juegos<br>Educativos</span>
+            </button>
+        </nav>
+        <div class="home-progress-bar">
+            <div class="progress-label">🏆 Tu progreso</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="home-progress-fill"></div>
+            </div>
+            <div class="progress-text" id="home-progress-text">0 animales descubiertos</div>
+        </div>
+        <div class="home-animals-parade" aria-hidden="true">
+            <span class="parade-animal">🐘</span>
+            <span class="parade-animal">🦒</span>
+            <span class="parade-animal">🐧</span>
+            <span class="parade-animal">🦋</span>
+            <span class="parade-animal">🐢</span>
+            <span class="parade-animal">🐬</span>
+            <span class="parade-animal">🦜</span>
+            <span class="parade-animal">🐙</span>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA DE CATEGORÍAS ============ -->
+    <section id="screen-categories" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('home')">← Inicio</button>
+            <h2>🗂️ Categorías de Animales</h2>
+        </header>
+        <div class="categories-intro">
+            <p>¡Elige una categoría para explorar animales increíbles!</p>
+        </div>
+        <div class="section-divider">
+            <span>🦴 Vertebrados</span>
+        </div>
+        <div class="categories-grid" id="vertebrate-grid"></div>
+        <div class="section-divider">
+            <span>🐛 Invertebrados</span>
+        </div>
+        <div class="categories-grid" id="invertebrate-grid"></div>
+    </section>
+
+    <!-- ============ PANTALLA DE ANIMALES POR CATEGORÍA ============ -->
+    <section id="screen-animals" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('categories')">← Categorías</button>
+            <h2 id="animals-title">Animales</h2>
+        </header>
+        <div class="subcategory-tabs" id="subcategory-tabs"></div>
+        <div class="animals-search">
+            <input type="text" id="animals-search-input" placeholder="🔎 Buscar animal..." oninput="filterAnimals()">
+        </div>
+        <div class="animals-grid" id="animals-grid"></div>
+        <div class="empty-state" id="animals-empty" style="display:none;">
+            <span class="empty-emoji">🦕</span>
+            <p>No hay animales aquí todavía.<br>¡Sé el primero en crear uno!</p>
+            <button class="btn-primary" onclick="navigateTo('create')">✨ Crear Animal</button>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA DE PERFIL DEL ANIMAL ============ -->
+    <section id="screen-profile" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" id="profile-back-btn">← Volver</button>
+            <h2 id="profile-title">Perfil del Animal</h2>
+            <button class="edit-btn" id="profile-edit-btn" onclick="editAnimal()">✏️ Editar</button>
+        </header>
+        <div class="profile-card" id="profile-card">
+            <div class="profile-image-area">
+                <div class="profile-image" id="profile-image"></div>
+                <button class="fav-btn" id="fav-btn" onclick="toggleFavorite()">
+                    <span id="fav-icon">🤍</span>
+                </button>
+            </div>
+            <div class="profile-name" id="profile-name"></div>
+            <div class="profile-category-badge" id="profile-category-badge"></div>
+            <div class="profile-rating" id="profile-rating"></div>
+            <div class="profile-description" id="profile-description"></div>
+            <div class="profile-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🌍</span>
+                    <span class="stat-label">Hábitat</span>
+                    <span class="stat-value" id="stat-habitat"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🍽️</span>
+                    <span class="stat-label">Comida</span>
+                    <span class="stat-value" id="stat-food"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚖️</span>
+                    <span class="stat-label">Peso</span>
+                    <span class="stat-value" id="stat-weight"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📏</span>
+                    <span class="stat-label">Tamaño</span>
+                    <span class="stat-value" id="stat-size"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎨</span>
+                    <span class="stat-label">Color</span>
+                    <span class="stat-value" id="stat-color"></span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📍</span>
+                    <span class="stat-label">País</span>
+                    <span class="stat-value" id="stat-country"></span>
+                </div>
+            </div>
+            <div class="profile-curiosities">
+                <h3>💡 Curiosidades</h3>
+                <div id="profile-curiosities-list"></div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn-edit-large" onclick="editAnimal()">✏️ Editar Animal</button>
+                <button class="btn-delete" id="profile-delete-btn" onclick="deleteAnimal()">🗑️ Eliminar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA CREAR ANIMAL ============ -->
+    <section id="screen-create" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" id="create-back-btn" onclick="cancelCreateEdit()">← Inicio</button>
+            <h2 id="create-title">✨ Crear Nuevo Animal</h2>
+        </header>
+        <form class="create-form" id="create-form" onsubmit="createAnimal(event)">
+            <div class="form-step active" id="step-1">
+                <div class="step-indicator">Paso 1 de 3 — Información Básica</div>
+                <div class="form-group">
+                    <label for="animal-name">🏷️ Nombre del Animal</label>
+                    <input type="text" id="animal-name" placeholder="Ej: Tucán Arcoíris" required>
+                </div>
+                <div class="form-group">
+                    <label for="animal-category">📂 Categoría</label>
+                    <select id="animal-category" required onchange="updateSubcategories()">
+                        <option value="">Selecciona una categoría...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="animal-subcategory">📁 Subcategoría</label>
+                    <select id="animal-subcategory">
+                        <option value="">Selecciona una subcategoría...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="animal-description">📝 Descripción</label>
+                    <textarea id="animal-description" rows="3" placeholder="Cuéntanos sobre este animal..."></textarea>
+                </div>
+                <button type="button" class="btn-primary btn-next" onclick="goToStep(2)">Siguiente →</button>
+            </div>
+
+            <div class="form-step" id="step-2">
+                <div class="step-indicator">Paso 2 de 3 — Datos del Animal</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-habitat">🌍 Hábitat</label>
+                        <input type="text" id="animal-habitat" placeholder="Ej: Selva tropical">
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-food">🍽️ Comida</label>
+                        <input type="text" id="animal-food" placeholder="Ej: Frutas e insectos">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-weight">⚖️ Peso</label>
+                        <input type="text" id="animal-weight" placeholder="Ej: 500 g">
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-size">📏 Tamaño</label>
+                        <input type="text" id="animal-size" placeholder="Ej: 50 cm">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-color">🎨 Color</label>
+                        <input type="text" id="animal-color" placeholder="Ej: Naranja y negro">
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-country">📍 País donde vive</label>
+                        <input type="text" id="animal-country" placeholder="Ej: Costa Rica">
+                    </div>
+                </div>
+                <div class="form-nav">
+                    <button type="button" class="btn-secondary" onclick="goToStep(1)">← Anterior</button>
+                    <button type="button" class="btn-primary btn-next" onclick="goToStep(3)">Siguiente →</button>
+                </div>
+            </div>
+
+            <div class="form-step" id="step-3">
+                <div class="step-indicator">Paso 3 de 3 — Foto y Curiosidades</div>
+                <div class="form-group">
+                    <label>📸 Foto del Animal</label>
+                    <div class="image-upload-area" id="image-upload-area"
+                        onclick="document.getElementById('animal-image-input').click()">
+                        <span class="upload-icon">📷</span>
+                        <p>Haz clic para subir una foto o dibujo</p>
+                        <input type="file" id="animal-image-input" accept="image/*" hidden
+                            onchange="previewImage(event)">
+                    </div>
+                    <div class="image-preview" id="image-preview" style="display:none;">
+                        <img id="preview-img" alt="Vista previa">
+                        <button type="button" class="remove-img-btn" onclick="removeImage()">✕</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="animal-curiosities">💡 Curiosidades (una por línea)</label>
+                    <textarea id="animal-curiosities" rows="4"
+                        placeholder="Ej: Puede girar su cabeza 180 grados&#10;Duerme con un ojo abierto"></textarea>
+                </div>
+                <div class="form-nav">
+                    <button type="button" class="btn-secondary" onclick="goToStep(2)">← Anterior</button>
+                    <button type="submit" class="btn-primary btn-create" id="submit-btn">🎉 ¡Crear Animal!</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- ============ PANTALLA MIS ANIMALES ============ -->
+    <section id="screen-my-animals" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('home')">← Inicio</button>
+            <h2>⭐ Mis Animales</h2>
+        </header>
+        <div class="my-animals-tabs">
+            <button class="tab-btn active" onclick="showMyTab('created')" id="tab-created">🎨 Creados por mí</button>
+            <button class="tab-btn" onclick="showMyTab('favorites')" id="tab-favorites">❤️ Favoritos</button>
+        </div>
+        <div class="animals-grid" id="my-animals-grid"></div>
+        <div class="empty-state" id="my-animals-empty" style="display:none;">
+            <span class="empty-emoji">🌟</span>
+            <p>¡Todavía no tienes animales aquí!<br>Explora o crea tu primer animal.</p>
+            <button class="btn-primary" onclick="navigateTo('create')">✨ Crear Animal</button>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA DE JUEGOS ============ -->
+    <section id="screen-games" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('home')">← Inicio</button>
+            <h2>🎮 Juegos Educativos</h2>
+        </header>
+        <div class="games-grid">
+            <div class="game-card game-classify" onclick="startGame('classify')">
+                <span class="game-emoji">🗂️</span>
+                <h3>Clasificar Animales</h3>
+                <p>Arrastra cada animal a su categoría correcta</p>
+            </div>
+            <div class="game-card game-guess" onclick="startGame('guess')">
+                <span class="game-emoji">🤔</span>
+                <h3>Adivina el Animal</h3>
+                <p>Lee las pistas y adivina de qué animal se trata</p>
+            </div>
+            <div class="game-card game-complete" onclick="startGame('complete')">
+                <span class="game-emoji">✏️</span>
+                <h3>Completa la Ficha</h3>
+                <p>Llena la información que falta del animal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA JUEGO CLASIFICAR ============ -->
+    <section id="screen-game-classify" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('games')">← Juegos</button>
+            <h2>🗂️ Clasificar Animales</h2>
+        </header>
+        <div class="game-area">
+            <div class="game-score">Puntos: <span id="classify-score">0</span> / <span id="classify-total">0</span>
+            </div>
+            <div class="classify-animal-card" id="classify-current">
+                <span class="classify-animal-emoji" id="classify-emoji"></span>
+                <span class="classify-animal-name" id="classify-name"></span>
+            </div>
+            <p class="game-instruction">¿A qué categoría pertenece?</p>
+            <div class="classify-options" id="classify-options"></div>
+            <div class="game-feedback" id="classify-feedback"></div>
+            <button class="btn-primary" id="classify-next" onclick="nextClassifyRound()" style="display:none;">Siguiente
+                →</button>
+            <div class="game-result" id="classify-result" style="display:none;">
+                <span class="result-emoji">🎉</span>
+                <h3 id="classify-result-text"></h3>
+                <button class="btn-primary" onclick="startGame('classify')">🔄 Jugar de nuevo</button>
+                <button class="btn-secondary" onclick="navigateTo('games')">← Volver a juegos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA JUEGO ADIVINAR ============ -->
+    <section id="screen-game-guess" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('games')">← Juegos</button>
+            <h2>🤔 Adivina el Animal</h2>
+        </header>
+        <div class="game-area">
+            <div class="game-score">Puntos: <span id="guess-score">0</span> / <span id="guess-total">0</span></div>
+            <div class="guess-clues" id="guess-clues"></div>
+            <button class="btn-secondary" id="guess-more-btn" onclick="revealClue()">💡 Otra pista</button>
+            <div class="guess-options" id="guess-options"></div>
+            <div class="game-feedback" id="guess-feedback"></div>
+            <button class="btn-primary" id="guess-next" onclick="nextGuessRound()" style="display:none;">Siguiente
+                →</button>
+            <div class="game-result" id="guess-result" style="display:none;">
+                <span class="result-emoji">🎉</span>
+                <h3 id="guess-result-text"></h3>
+                <button class="btn-primary" onclick="startGame('guess')">🔄 Jugar de nuevo</button>
+                <button class="btn-secondary" onclick="navigateTo('games')">← Volver a juegos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PANTALLA JUEGO COMPLETAR ============ -->
+    <section id="screen-game-complete" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" onclick="navigateTo('games')">← Juegos</button>
+            <h2>✏️ Completa la Ficha</h2>
+        </header>
+        <div class="game-area">
+            <div class="game-score">Puntos: <span id="complete-score">0</span> / <span id="complete-total">0</span>
+            </div>
+            <div class="complete-card" id="complete-card"></div>
+            <div class="game-feedback" id="complete-feedback"></div>
+            <button class="btn-primary" id="complete-check" onclick="checkComplete()">✅ Comprobar</button>
+            <button class="btn-primary" id="complete-next" onclick="nextCompleteRound()" style="display:none;">Siguiente
+                →</button>
+            <div class="game-result" id="complete-result" style="display:none;">
+                <span class="result-emoji">🎉</span>
+                <h3 id="complete-result-text"></h3>
+                <button class="btn-primary" onclick="startGame('complete')">🔄 Jugar de nuevo</button>
+                <button class="btn-secondary" onclick="navigateTo('games')">← Volver a juegos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MODAL DE ÉXITO ============ -->
+    <div class="modal-overlay" id="success-modal" style="display:none;">
+        <div class="modal-content">
+            <div class="confetti" aria-hidden="true">🎉✨🌟⭐🎊</div>
+            <h2 id="modal-title">¡Animal Creado!</h2>
+            <p id="modal-message">Tu nuevo animal ha sido agregado a la colección.</p>
+            <button class="btn-primary" onclick="closeModal()">¡Genial! 🎉</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
